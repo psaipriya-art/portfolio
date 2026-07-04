@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P Sai Priya — Graphic Design | Social Media | Marketing</title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description"
+        content="Portfolio of P Sai Priya, a Graphic Designer and Social Media Marketing expert specializing in bold visual storytelling and brand communication.">
+    <meta name="keywords"
+        content="Graphic Design, Social Media Marketing, Branding, Canva Expert, Portfolio, P Sai Priya">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --ink: #0a0a0c;
+            --ink-2: #121217;
+            --magenta: #ff2e63;
+            --magenta-glow: rgba(255, 46, 99, 0.4);
+            --yellow: #f4ff61;
+            --yellow-glow: rgba(244, 255, 97, 0.4);
+            --violet: #8c6bf0;
+            --paper: #f5f1e8;
+            --charcoal: #1a1a1a;
+            --line: rgba(245, 241, 232, 0.1);
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --maxw: 1200px;
+            --transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: none;
+            /* Custom cursor */
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--ink);
+            color: var(--paper);
+            font-family: 'Space Grotesk', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Custom Cursor */
+        #cursor {
+            width: 20px;
+            height: 20px;
+            background: var(--paper);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: difference;
+            transition: transform 0.2s ease-out;
+            display: none;
+        }
+
+        @media (pointer: fine) {
+            #cursor {
+                display: block;
+            }
+        }
+
+        /* Utilities */
+        .wrap {
+            max-width: var(--maxw);
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .display {
+            font-family: 'Anton', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+
+        .mono {
+            font-family: 'Space Mono', monospace;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+        }
+
+        /* Halftone Texture Overlay */
+        .halftone {
+            position: fixed;
+            inset: 0;
+            background-image: radial-gradient(circle, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 20px 20px;
+            pointer-events: none;
+            z-index: 1000;
+            opacity: 0.3;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 30px 0;
+            transition: padding 0.3s ease, background 0.3s ease;
+        }
+
+        header.scrolled {
+            padding: 15px 0;
+            background: rgba(10, 10, 12, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--line);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            font-family: 'Anton', sans-serif;
+            font-size: 1.5rem;
+            color: var(--paper);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .brand span {
+            color: var(--magenta);
+        }
+
+        .navlinks {
+            display: flex;
+            gap: 40px;
+        }
+
+        .navlink {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: var(--paper);
+            opacity: 0.6;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .navlink:hover {
+            opacity: 1;
+            transform: translateY(-2px);
+        }
+
+        .navlink::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--yellow);
+            transition: var(--transition);
+        }
+
+        .navlink:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding-top: 100px;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+        }
+
+        .hero-gradient {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80vw;
+            height: 80vh;
+            background: radial-gradient(circle, var(--magenta-glow) 0%, transparent 70%);
+            filter: blur(100px);
+            opacity: 0.4;
+            animation: pulse 10s infinite alternate;
+        }
+
+        @keyframes pulse {
+            from {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 0.3;
+            }
+
+            to {
+                transform: translate(-50%, -50%) scale(1.2);
+                opacity: 0.5;
+            }
+        }
+
+        .hero h1 {
+            font-size: clamp(4rem, 12vw, 10rem);
+            line-height: 0.85;
+            margin-bottom: 20px;
+            color: var(--paper);
+        }
+
+        .hero h1 .stroke {
+            -webkit-text-stroke: 1px var(--paper);
+            color: transparent;
+        }
+
+        .hero-content {
+            z-index: 10;
+        }
+
+        .hero-tags {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .hero-tag {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.7rem;
+            border: 1px solid var(--line);
+            padding: 8px 16px;
+            border-radius: 100px;
+            background: var(--glass);
+            backdrop-filter: blur(5px);
+        }
+
+        .hero-role {
+            font-size: 1.25rem;
+            color: var(--yellow);
+            margin-bottom: 40px;
+            font-weight: 500;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 30px;
+        }
+
+        .cta {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--paper);
+            text-decoration: none;
+            padding: 18px 36px;
+            border: 1px solid var(--paper);
+            border-radius: 100px;
+            transition: var(--transition);
+            background: transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta:hover {
+            background: var(--paper);
+            color: var(--ink);
+            transform: scale(1.05);
+        }
+
+        .cta.primary {
+            background: var(--magenta);
+            border-color: var(--magenta);
+            color: white;
+        }
+
+        .cta.primary:hover {
+            background: white;
+            color: var(--magenta);
+            border-color: white;
+        }
+
+        /* Section Styling */
+        section {
+            padding: 150px 0;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .eyebrow {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--magenta);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .eyebrow::after {
+            content: '';
+            width: 50px;
+            height: 1px;
+            background: var(--magenta);
+        }
+
+        h2.section-title {
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            line-height: 1;
+            margin-bottom: 60px;
+        }
+
+        /* Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s ease, transform 1s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* About Grid */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-text p {
+            font-size: 1.25rem;
+            margin-bottom: 30px;
+            opacity: 0.8;
+        }
+
+        .about-text strong {
+            color: var(--yellow);
+            font-weight: 600;
+        }
+
+        .about-image {
+            position: relative;
+            aspect-ratio: 1;
+            background: var(--ink-2);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+        }
+
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+
+        .project-card {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            aspect-ratio: 4/5;
+            background: var(--ink-2);
+            border: 1px solid var(--glass-border);
+            transition: var(--transition);
+        }
+
+        .project-card:hover {
+            transform: scale(0.98);
+        }
+
+        .project-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .project-card:hover .project-img {
+            transform: scale(1.1);
+        }
+
+        .project-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(0deg, rgba(10, 10, 12, 0.95) 0%, rgba(10, 10, 12, 0.4) 50%, transparent 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 40px;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .project-card:hover .project-overlay {
+            opacity: 1;
+        }
+
+        .project-info h3 {
+            font-family: 'Anton', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--paper);
+        }
+
+        .project-info p {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            margin-bottom: 20px;
+        }
+
+        .project-tags {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .project-tag {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.65rem;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 5px 12px;
+            border-radius: 50px;
+            backdrop-filter: blur(5px);
+        }
+
+        /* Skills Cards */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .skill-group {
+            background: var(--ink-2);
+            padding: 50px;
+            border-radius: 30px;
+            border: 1px solid var(--glass-border);
+            transition: var(--transition);
+        }
+
+        .skill-group:hover {
+            background: var(--glass);
+            border-color: var(--magenta);
+            transform: translateY(-10px);
+        }
+
+        .skill-group h3 {
+            font-family: 'Anton', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            color: var(--yellow);
+        }
+
+        .skill-group ul {
+            list-style: none;
+        }
+
+        .skill-group li {
+            margin-bottom: 15px;
+            font-size: 1rem;
+            opacity: 0.7;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .skill-group li::before {
+            content: '→';
+            color: var(--magenta);
+        }
+
+        /* Process Steps */
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .process-step {
+            position: relative;
+            padding: 40px;
+            background: var(--ink-2);
+            border-radius: 20px;
+            border: 1px solid var(--line);
+        }
+
+        .step-num {
+            font-family: 'Anton', sans-serif;
+            font-size: 3rem;
+            color: var(--magenta);
+            opacity: 0.2;
+            position: absolute;
+            top: 20px;
+            right: 20px;
+        }
+
+        /* Contact Section */
+        .contact {
+            text-align: center;
+            position: relative;
+        }
+
+        .contact-title {
+            font-size: clamp(3rem, 10vw, 8rem);
+            line-height: 0.9;
+            margin-bottom: 60px;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            font-family: 'Space Mono', monospace;
+            font-size: 1.5rem;
+            text-decoration: none;
+            color: var(--paper);
+            padding-bottom: 5px;
+            border-bottom: 2px solid var(--magenta);
+            transition: var(--transition);
+        }
+
+        .contact-link:hover {
+            color: var(--yellow);
+            border-color: var(--yellow);
+        }
+
+        /* Footer */
+        footer {
+            padding: 60px 0;
+            text-align: center;
+            background: var(--ink-2);
+            border-top: 1px solid var(--line);
+        }
+
+        .footer-text {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.8rem;
+            opacity: 0.5;
+        }
+
+        /* Mobile Menu */
+        .burger {
+            display: none;
+            background: none;
+            border: none;
+            cursor: none;
+            z-index: 2000;
+        }
+
+        .burger span {
+            display: block;
+            width: 30px;
+            height: 2px;
+            background: var(--paper);
+            margin: 6px 0;
+            transition: 0.3s;
+        }
+
+        .mobile-panel {
+            position: fixed;
+            inset: 0;
+            background: var(--ink);
+            z-index: 1500;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+            transform: translateX(100%);
+            transition: 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .mobile-panel.open {
+            transform: translateX(0);
+        }
+
+        .mobile-panel a {
+            font-family: 'Anton', sans-serif;
+            font-size: 3rem;
+            text-decoration: none;
+            color: var(--paper);
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 992px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .process-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navlinks {
+                display: none;
+            }
+
+            .burger {
+                display: block;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 5rem;
+            }
+
+            section {
+                padding: 80px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="cursor"></div>
+    <div class="halftone"></div>
+
+    <header id="header">
+        <div class="wrap">
+            <nav>
+                <a href="#" class="brand magnetic" data-strength="20">P <span>SAI PRIYA</span></a>
+                <div class="navlinks">
+                    <a href="#about" class="navlink">About</a>
+                    <a href="#projects" class="navlink">Work</a>
+                    <a href="#skills" class="navlink">Skills</a>
+                    <a href="#contact" class="navlink">Contact</a>
+                </div>
+                <button class="burger" id="burger">
+                    <span></span><span></span><span></span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <div class="mobile-panel" id="mobile-panel">
+        <a href="#about" class="mobile-link">About</a>
+        <a href="#projects" class="mobile-link">Work</a>
+        <a href="#skills" class="mobile-link">Skills</a>
+        <a href="#contact" class="mobile-link">Contact</a>
+    </div>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-bg">
+                <div class="hero-gradient"></div>
+            </div>
+            <div class="wrap">
+                <div class="hero-content">
+                    <div class="hero-tags reveal">
+                        <span class="hero-tag">Graphic Design</span>
+                        <span class="hero-tag">Social Media Marketing</span>
+                        <span class="hero-tag">Branding</span>
+                    </div>
+                    <h1 class="display reveal">
+                        CRAFTING<br>
+                        <span class="stroke">BOLD</span> VISUALS
+                    </h1>
+                    <p class="hero-role reveal">Graphic Design · Social Media · Marketing Intern</p>
+                    <div class="cta-group reveal">
+                        <a href="#projects" class="cta primary magnetic" data-strength="30">View Portfolio</a>
+                        <a href="#contact" class="cta magnetic" data-strength="20">Get In Touch</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about">
+            <div class="wrap">
+                <div class="eyebrow reveal">01 / Profile</div>
+                <h2 class="section-title reveal display">WHO AM I?</h2>
+                <div class="about-grid">
+                    <div class="about-text reveal">
+                        <p>I'm an MBA student at <strong>ICFAI Business School (IBS)</strong> with a deep-seated passion
+                            for visual storytelling and digital brand communication.</p>
+                        <p>I specialize in transforming complex ideas into high-impact social media content. My approach
+                            combines strategic marketing insights with modern design aesthetics, ensuring every visual
+                            serves a purpose.</p>
+                        <p>Currently sharpening my craft and looking for opportunities to contribute to forward-thinking
+                            brands.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects">
+            <div class="wrap">
+                <div class="eyebrow reveal">02 / Portfolio</div>
+                <h2 class="section-title reveal display">SELECTED WORK</h2>
+
+                <div class="projects-grid">
+                    <!-- Project 1 -->
+                    <div class="project-card reveal">
+                        <img src="images/photo_2026-06-23_23-27-09.jpg" alt="Music Poster" class="project-img">
+                        <div class="project-overlay">
+                            <div class="project-info">
+                                <h3>Music Poster</h3>
+                                <p>Dynamic promotional design featuring bold typography and vibrant color scales.</p>
+                                <div class="project-tags">
+                                    <span class="project-tag">Canva</span>
+                                    <span class="project-tag">Poster Design</span>
+                                    <span class="project-tag">Contrast</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 2 -->
+                    <div class="project-card reveal">
+                        <img src="images/photo_2026-06-23_23-27-46.jpg" alt="Legend of Man & Metal" class="project-img">
+                        <div class="project-overlay">
+                            <div class="project-info">
+                                <h3>Man & Metal</h3>
+                                <p>A cinematic dark-mode composition exploring dramatic lighting and armor textures.</p>
+                                <div class="project-tags">
+                                    <span class="project-tag">Photo Manipulation</span>
+                                    <span class="project-tag">Typography</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 3 -->
+                    <div class="project-card reveal">
+                        <img src="images/photo_2026-06-23_23-27-15.jpg" alt="Floral Creative Poster"
+                            class="project-img">
+                        <div class="project-overlay">
+                            <div class="project-info">
+                                <h3>Floral Fusion</h3>
+                                <p>Pop-art inspired collage blending organic floral elements with digital glitch
+                                    aesthetics.</p>
+                                <div class="project-tags">
+                                    <span class="project-tag">Collage</span>
+                                    <span class="project-tag">Pop Art</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 4 -->
+                    <div class="project-card reveal">
+                        <img src="images/photo_2026-06-23_23-27-51.jpg" alt="Monochrome Bloom" class="project-img">
+                        <div class="project-overlay">
+                            <div class="project-info">
+                                <h3>Mono Bloom</h3>
+                                <p>A high-contrast halftone study of silhouettes and organic textures.</p>
+                                <div class="project-tags">
+                                    <span class="project-tag">Halftone</span>
+                                    <span class="project-tag">Minimalism</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 5 -->
+                    <div class="project-card reveal">
+                        <img src="images/photo_2026-06-23_23-26-44.jpg" alt="Vintage Portrait" class="project-img">
+                        <div class="project-overlay">
+                            <div class="project-info">
+                                <h3>Vintage Soul</h3>
+                                <p>Retro-inspired ornamental portrait with classic framing and color grading.</p>
+                                <div class="project-tags">
+                                    <span class="project-tag">Retouching</span>
+                                    <span class="project-tag">Branding</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 6 -->
+                    <div class="project-card reveal">
+                        <img src="images/photo_2026-06-23_23-27-23.jpg" alt="Fashion Killa" class="project-img">
+                        <div class="project-overlay">
+                            <div class="project-info">
+                                <h3>Fashion Killa</h3>
+                                <p>Edgy streetwear-inspired design with halftone textures and bold red accents.</p>
+                                <div class="project-tags">
+                                    <span class="project-tag">Typography</span>
+                                    <span class="project-tag">Streetwear</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 7 -->
+                    <div class="project-card reveal">
+                        <img src="images/photo_2026-06-23_23-27-28.jpg" alt="B&W Profile" class="project-img">
+                        <div class="project-overlay">
+                            <div class="project-info">
+                                <h3>B&W Profile</h3>
+                                <p>Minimalist side-profile exploration using high-contrast monochrome values.</p>
+                                <div class="project-tags">
+                                    <span class="project-tag">Photography</span>
+                                    <span class="project-tag">Portrait</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills">
+            <div class="wrap">
+                <div class="eyebrow reveal">03 / Expertise</div>
+                <h2 class="section-title reveal display">SKILLS & TOOLS</h2>
+
+                <div class="skills-grid">
+                    <div class="skill-group reveal">
+                        <h3>Creative Design</h3>
+                        <ul>
+                            <li>Canva Pro Expert</li>
+                            <li>Social Media Visuals</li>
+                            <li>Poster Concepts</li>
+                            <li>Typography Mastery</li>
+                            <li>Brand Identity</li>
+                        </ul>
+                    </div>
+                    <div class="skill-group reveal">
+                        <h3>Marketing</h3>
+                        <ul>
+                            <li>Content Strategy</li>
+                            <li>Brand Positioning</li>
+                            <li>Audience Insights</li>
+                            <li>Campaign Planning</li>
+                            <li>Visual Telling</li>
+                        </ul>
+                    </div>
+                    <div class="skill-group reveal">
+                        <h3>Professional</h3>
+                        <ul>
+                            <li>Creative Problem Solving</li>
+                            <li>Trend Analysis</li>
+                            <li>Agile Learning</li>
+                            <li>Collaboration</li>
+                            <li>Time Management</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact">
+            <div class="wrap">
+                <div class="eyebrow reveal" style="justify-content: center;">04 / Connectivity</div>
+                <h2 class="display reveal contact-title">LET'S BUILD<br>THE FUTURE.</h2>
+                <div class="contact-links reveal">
+                    <a href="mailto:saepryap@gmail.com" class="contact-link magnetic"
+                        data-strength="20">saepryap@gmail.com</a>
+                    <a href="tel:+918984691229" class="contact-link magnetic" data-strength="20">+91 8984691229</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="wrap">
+            <p class="footer-text">© 2026 P SAI PRIYA — CRAFTED WITH PASSION</p>
+        </div>
+    </footer>
+
+    <script>
+        // Custom Cursor
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.transform = `translate(${e.clientX - 10}px, ${e.clientY - 10}px)`;
+        });
+
+        document.querySelectorAll('a, button, .project-card').forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursor.style.transform = `translate(${cursor.style.transform}) scale(3)`;
+                cursor.style.background = 'var(--magenta)';
+            });
+            el.addEventListener('mouseleave', () => {
+                cursor.style.transform = `translate(${cursor.style.transform}) scale(1)`;
+                cursor.style.background = 'var(--paper)';
+            });
+        });
+
+        // Magnetic Effect
+        document.querySelectorAll('.magnetic').forEach(button => {
+            button.addEventListener('mousemove', e => {
+                const rect = button.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                const strength = button.getAttribute('data-strength') || 40;
+
+                button.style.transform = `translate(${x / strength}px, ${y / strength}px)`;
+            });
+
+            button.addEventListener('mouseleave', () => {
+                button.style.transform = 'translate(0, 0)';
+            });
+        });
+
+        // Header Scroll
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Intersection Observer for Reveal
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Mobile Menu
+        const burger = document.getElementById('burger');
+        const panel = document.getElementById('mobile-panel');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        burger.addEventListener('click', () => {
+            panel.classList.toggle('open');
+            burger.classList.toggle('active');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                panel.classList.remove('open');
+                burger.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+
+</html>
